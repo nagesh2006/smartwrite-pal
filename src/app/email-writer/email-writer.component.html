@@ -1,0 +1,52 @@
+<div class="container">
+
+  <h2 class="title">AI Smart Email Writer</h2>
+
+  <div class="card">
+
+    <form (ngSubmit)="submit()">
+
+      <!-- Email Type -->
+      <label class="label">
+        Email Type <span>(Formal / Informal / Apology / Business / Job Application / Reminder)</span>
+      </label>
+      <select [(ngModel)]="formData.email_type" name="email_type" class="input" required>
+        <option value="">Select Email Type</option>
+        <option>Formal</option>
+        <option>Informal</option>
+        <option>Apology</option>
+        <option>Business</option>
+        <option>Job Application</option>
+        <option>Reminder</option>
+      </select>
+
+      <!-- Purpose -->
+      <label class="label">Main purpose or context of the email</label>
+      <input type="text" [(ngModel)]="formData.purpose" name="purpose" class="input" required />
+
+      <!-- Tone -->
+      <label class="label">Tone preference <span>(Polite / Friendly / Strict / Appreciative)</span></label>
+      <select [(ngModel)]="formData.tone" name="tone" class="input" required>
+        <option>Polite</option>
+        <option>Friendly</option>
+        <option>Strict</option>
+        <option>Appreciative</option>
+      </select>
+
+      <!-- Details -->
+      <label class="label">Additional details <span>(optional)</span></label>
+      <textarea [(ngModel)]="formData.details" name="details" class="textarea"></textarea>
+
+      <button type="submit" class="btn">Generate Email</button>
+    </form>
+
+  </div>
+
+  <!-- Output Box -->
+  <div *ngIf="generatedEmail" class="output-box">
+    <h3>Generated Email</h3>
+    <pre>{{ generatedEmail }}</pre>
+  </div>
+
+</div>
+

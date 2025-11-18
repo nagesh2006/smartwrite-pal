@@ -3,10 +3,14 @@ import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { EmailWriterComponent } from './email-writer/email-writer.component';
+import { EmailDisplayComponent } from './email-display/email-display.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    EmailWriterComponent,
+    EmailDisplayComponent
   ],
   imports: [
     BrowserModule,

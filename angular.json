@@ -119,6 +119,10 @@
           }
         }
       }
-    }},
-  "defaultProject": "writepal-ai"
+    }
+  },
+  "defaultProject": "writepal-ai",
+  "cli": {
+    "analytics": false
+  }
 }
