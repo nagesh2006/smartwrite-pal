@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-email-writer',
@@ -6,12 +7,13 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./email-writer.component.css']
 })
 export class EmailWriterComponent implements OnInit {
+  [x: string]: any;
 
 
 
 
 
-  emailTypes: string[] = [
+  emailType: any[] = [
   'Formal',
   'Informal',
   'Apology',
@@ -20,7 +22,7 @@ export class EmailWriterComponent implements OnInit {
   'Reminder'
 ];
 
-tonePreferences: string[] = [
+tonePreferences: any[] = [
   'Polite',
   'Friendly',
   'Strict',
@@ -42,7 +44,7 @@ purposeContexts: string[] = [
   'Keep it concise'
 ];
 
-formData = {
+formData: { emailType: string; purpose: string; tone: string; details: string } = {
   emailType: '',
   purpose: '',
   tone: '',
@@ -54,9 +56,18 @@ formData = {
 
 
 
-  constructor() { }
+  constructor(private router:Router) { }
 
   ngOnInit(): void {
   }
+
+  submit() {
+  if (this.formData.emailType && this.formData.purpose && this.formData.tone != '' && this.formData.details != '') {
+    this.router.navigate(['result'], { state: { data: this.formData } });
+  } else {
+    alert("Please fill all required fields!");
+  }
+}
+
 
 }

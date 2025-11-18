@@ -10,15 +10,12 @@
       <label class="label">
         Email Type <span>(Formal / Informal / Apology / Business / Job Application / Reminder)</span>
       </label>
-      <select [(ngModel)]="formData.email_type" name="email_type" class="input" required>
-        <option value="">Select Email Type</option>
-        <option>Formal</option>
-        <option>Informal</option>
-        <option>Apology</option>
-        <option>Business</option>
-        <option>Job Application</option>
-        <option>Reminder</option>
-      </select>
+        <select [(ngModel)]="formData.emailType" name="emailType" class="input" required>
+        
+          <option *ngFor="let type of emailType" >{{ type }}</option>
+   
+        </select>
+     
 
  
       <label class="label">Main purpose or context of the email</label>
@@ -27,10 +24,7 @@
     
       <label class="label">Tone preference <span>(Polite / Friendly / Strict / Appreciative)</span></label>
       <select [(ngModel)]="formData.tone" name="tone" class="input" required>
-        <option>Polite</option>
-        <option>Friendly</option>
-        <option>Strict</option>
-        <option>Appreciative</option>
+        <option *ngFor="let tonePreferences of tonePreferences" >{{ tonePreferences }}</option>
       </select>
 
    
@@ -41,6 +35,13 @@
     </form>
 
   </div>
+<label class="label">Preview Output</label>
 
+<div class="output-box">
+  {{ formData.purpose || 'Your output will appear here...' }}
+  {{ formData.emailType ? ', Type: ' + formData.emailType : '' }}
+  {{ formData.tone ? ', Tone: ' + formData.tone : '' }}
+  {{ formData.details ? ', Details: ' + formData.details : '' }}
+</div>
  
 
