@@ -3,45 +3,37 @@
   <h2 class="title">AI Smart Email Writer</h2>
 
   <div class="card">
-
-    <form (ngSubmit)="submit()">
-
-      
-      <label class="label">
-        Email Type <span>(Formal / Informal / Apology / Business / Job Application / Reminder)</span>
-      </label>
-        <select [(ngModel)]="formData.emailType" name="emailType" class="input" required>
-        
-          <option *ngFor="let type of emailType" >{{ type }}</option>
-   
-        </select>
-     
-
- 
-      <label class="label">Main purpose or context of the email</label>
-      <input type="text" [(ngModel)]="formData.purpose" name="purpose" class="input" required />
-
-    
-      <label class="label">Tone preference <span>(Polite / Friendly / Strict / Appreciative)</span></label>
-      <select [(ngModel)]="formData.tone" name="tone" class="input" required>
-        <option *ngFor="let tonePreferences of tonePreferences" >{{ tonePreferences }}</option>
+    <form>
+      <label class="label">Email Type</label>
+      <select [(ngModel)]="formData.emailType" name="emailType" class="input">
+        <option *ngFor="let type of emailType">{{ type }}</option>
       </select>
 
-   
-      <label class="label">Additional details <span>(optional)</span></label>
+      <label class="label">Main purpose</label>
+      <input [(ngModel)]="formData.purpose" name="purpose" class="input">
+
+      <label class="label">Tone</label>
+      <select [(ngModel)]="formData.tone" name="tone" class="input">
+        <option *ngFor="let tone of tonePreferences">{{ tone }}</option>
+      </select>
+
+      <label class="label">Additional details</label>
       <textarea [(ngModel)]="formData.details" name="details" class="textarea"></textarea>
 
-      <button type="submit" class="btn">Generate Email</button>
+      <button class="btn" (click)="submit()">Generate Email</button>
     </form>
-
   </div>
-<label class="label">Preview Output</label>
 
-<div class="output-box">
-  {{ formData.purpose || 'Your output will appear here...' }}
-  {{ formData.emailType ? ', Type: ' + formData.emailType : '' }}
-  {{ formData.tone ? ', Tone: ' + formData.tone : '' }}
-  {{ formData.details ? ', Details: ' + formData.details : '' }}
+  <div id="res">
+    <div class="result">Result</div>
+
+    <div class="result-box" *ngIf="response">
+      <p><strong>Name:</strong> {{ response.Name }}</p>
+      <p><strong>Text:</strong> {{ response.text }}</p>
+    </div>
+
+    <h3>Preview Output (JSON)</h3>
+    <pre>{{ response | json }}</pre>
+  </div>
+
 </div>
- 
-
