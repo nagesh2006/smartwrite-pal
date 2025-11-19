@@ -6,7 +6,7 @@ import { EmailDisplayComponent } from './email-display/email-display.component';
 
 const routes: Routes = [
   {
-    path: '', component:  EmailWriterComponent
+    path:'', component:  EmailWriterComponent
 
   }
   ,

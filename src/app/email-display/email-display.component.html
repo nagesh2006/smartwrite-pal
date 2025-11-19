@@ -1,5 +1,14 @@
-<p>email-display works!</p>
-<p><strong>Email Type:</strong> {{ receivedData.emailType }}</p>
-<p><strong>Purpose:</strong> {{ receivedData.purpose }}</p>
-<p><strong>Tone:</strong> {{ receivedData.tone }}</p>
-<p><strong>Details:</strong> {{ receivedData.details }}</p>
+<div *ngIf="receivedData">
+  <p><strong>Email Type:</strong> {{ receivedData.emailType }}</p>
+  <p><strong>Purpose:</strong> {{ receivedData.purpose }}</p>
+  <p><strong>Tone:</strong> {{ receivedData.tone }}</p>
+  <p><strong>Details:</strong> {{ receivedData.details }}</p>
+</div>
+
+<hr>
+
+<h2>Generated Email</h2>
+
+<p *ngIf="!apiresult">Generating email...</p>
+
+<pre *ngIf="apiresult">{{ apiresult | json }}</pre>
