@@ -13,7 +13,7 @@ export class GeminiApiService {
   load(param:any)
   {
     const model='models/gemini-2.5-pro';
-    const key='AIzaSyBzZDH7mY9_diMhG6R9yw857NYfjkSpY14';
+    const key="Your gemini api key";
     const body = {
     contents: [
       {
